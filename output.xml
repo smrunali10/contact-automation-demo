@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.12.10 on win32)" generated="2025-11-07T15:15:02.573689" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Contact" source="C:\Users\mrsona\OneDrive - SAS\Desktop\PythonProject\RestAPIProject\REST LIB  Scenarios\tests\test_contact.robot">
+<kw name="Initialize API Session" owner="resource" type="SETUP">
+<kw name="INITIALIZE SECRETS" owner="ContactlistDoppler">
+<msg time="2025-11-07T15:15:05.292046" level="INFO">${EMAIL} = smrunali46@gmail.com</msg>
+<msg time="2025-11-07T15:15:05.292046" level="INFO">${PASSWORD} = Mrunali@46</msg>
+<msg time="2025-11-07T15:15:05.292046" level="INFO">INITIALIZE SECRETS executed</msg>
+<status status="PASS" start="2025-11-07T15:15:04.154347" elapsed="1.137699"/>
+</kw>
+<kw name="Login To API" owner="resource">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-11-07T15:15:05.294387" level="INFO">&amp;{headers} = { Content-Type=application/json }</msg>
+<var>&amp;{headers}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-11-07T15:15:05.293134" elapsed="0.001253"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-11-07T15:15:05.294387" level="INFO">&amp;{body} = { email=smrunali46@gmail.com | password=Mrunali@46 }</msg>
+<var>&amp;{body}</var>
+<arg>email=${EMAIL}</arg>
+<arg>password=${PASSWORD}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<kw name="Make HTTP Request" owner="RESTLibrary">
+<msg time="2025-11-07T15:15:05.294387" level="INFO">${requestInfo} = &lt;RESTLibrary.request_info.request_info object at 0x00000200AD9A3A10&gt;</msg>
+<kw name="Generate HTTP Request" owner="RESTLibrary">
+<kw name="Generate Url" owner="RESTLibrary">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:05.294387" level="INFO">https://thinking-tester-contact-list.herokuapp.com/users/login</msg>
+<arg>${_requestInfo.url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<arg>${_requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<kw name="Process Authentication" owner="RESTLibrary">
+<arg>${_requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<kw name="Generate Request Headers" owner="RESTLibrary">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:05.294387" level="INFO">{'Content-Type': 'application/json'}</msg>
+<arg>${_requestInfo.requestHeaders}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<arg>${_requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<kw name="Generate Request Body" owner="RESTLibrary">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:05.294387" level="INFO">{"email": "smrunali46@gmail.com", "password": "Mrunali@46"}</msg>
+<arg>${_requestInfo.requestBody}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<arg>${_requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<arg>${requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="0.000000"/>
+</kw>
+<msg time="2025-11-07T15:15:05.294387" level="INFO">${requestInfo} = &lt;RESTLibrary.request_info.request_info object at 0x00000200AD9A3A10&gt;</msg>
+<kw name="Process Http Request" owner="RESTLibrary">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:07.351663" level="INFO">{
+    "Content-Length": "0",
+    "Date": "Fri, 07 Nov 2025 09:45:05 GMT",
+    "Nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "Report-To": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=i%2BLCgbGtN9Ml5sYS9pgzFcdeOo35DwngXB%2FPKF52I1E%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1762508705\"}],\"max_age\":3600}",
+    "Reporting-Endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=i%2BLCgbGtN9Ml5sYS9pgzFcdeOo35DwngXB%2FPKF52I1E%3D&amp;sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&amp;ts=1762508705\"",
+    "Server": "Heroku",
+    "Via": "1.1 heroku-router",
+    "X-Powered-By": "Express"
+}</msg>
+<arg>${_requestInfo.responseHeaders}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:07.351663" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:07.351663" level="INFO">401</msg>
+<arg>${_requestInfo.responseStatusCode}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:07.351663" elapsed="0.000000"/>
+</kw>
+<arg>${requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:05.294387" elapsed="2.057276"/>
+</kw>
+<msg time="2025-11-07T15:15:07.351663" level="INFO">${requestInfo} = &lt;RESTLibrary.request_info.request_info object at 0x00000200AD9A3A10&gt;</msg>
+<kw name="Verify Response Against Baselines" owner="RESTLibrary">
+<kw name="Verify Status Code" owner="RESTLibrary">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2025-11-07T15:15:07.351663" level="FAIL">401 != 200</msg>
+<arg>401</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="FAIL" start="2025-11-07T15:15:07.351663" elapsed="0.000000">401 != 200</status>
+</kw>
+<msg time="2025-11-07T15:15:07.351663" level="FAIL">Status code verification failed</msg>
+<arg>&lt;RESTLibrary.request_info.request_info object at 0x00000200AD9A3A10&gt;</arg>
+<status status="FAIL" start="2025-11-07T15:15:07.351663" elapsed="0.323112">Status code verification failed</status>
+</kw>
+<msg time="2025-11-07T15:15:07.674775" level="INFO">['Status code verification failed']</msg>
+<msg time="2025-11-07T15:15:07.674775" level="FAIL">[HandlerExecutionFailed('Status code verification failed')]</msg>
+<arg>${requestInfo}</arg>
+<status status="FAIL" start="2025-11-07T15:15:07.351663" elapsed="0.323112">[HandlerExecutionFailed('Status code verification failed')]</status>
+</kw>
+<arg>login request</arg>
+<arg>${BASEURL}/users/login</arg>
+<arg>method=POST</arg>
+<arg>requestHeaders=${headers}</arg>
+<arg>requestBody=${body}</arg>
+<arg>expectedStatusCode=200</arg>
+<doc> requestid : an alphanumeric value which helps identify an HTTP request uniquely
+ url : entire URI which needs to be invoked, including query parameters.
+ method : HTTP method/verb to be used for the REST call, default is GET, other supported values are HEAD, POST, PUT, PATCH and DELETE
+ requestHeaders : a dictionary of all the headers which need to be passed with HTTP request, default is empty dictionary which means no headers.
+ requestBody : payload/data to be posted along with the request, it can be either a file-path or content itself
+ timeout : request timeout in seconds
+ authType : Type of authentication to be used, default is NoAuth, means no authentication (default can be changed while importing the library with authType=&lt;myDefaultAuthType\&gt; parameter), other supported value is Basic.
+ You can also choose not to use authType variable and provide auth token on your own while making the request in request headers or url based on your API.
+ username : username to be used for authentication while making the request, you can also declare a global/suite/test variable ${username} beforehand rather than passing it with each request. username passed with request will override the global variable.
+ password : password to be used for authentication while making the request, you can also declare a global/suite/test variable ${password} beforehand rather than passing it with each request. password passed with request will override the global variable.
+# Response Channelization
+sponse Channelization (RC) is special and unique feature of RESTLibrary, which lets you extract and channelize the data from response of one API call to next API call with least efforts and in scalable manner.
+ It can channelize data from response body and response headers both.
+ In case of response body channelization you can either channelize selective data or entire body itself based on your need.
+ While channelizing entire body you also have an option to update it if needed.</doc>
+<status status="FAIL" start="2025-11-07T15:15:05.294387" elapsed="2.380388">[HandlerExecutionFailed('Status code verification failed')]</status>
+</kw>
+<status status="FAIL" start="2025-11-07T15:15:05.293134" elapsed="2.381641">[HandlerExecutionFailed('Status code verification failed')]</status>
+</kw>
+<status status="FAIL" start="2025-11-07T15:15:04.154347" elapsed="3.520428">[HandlerExecutionFailed('Status code verification failed')]</status>
+</kw>
+<test id="s1-t1" name="Create Multiple Contacts Via API And Validate In UI" line="17">
+<tag>API</tag>
+<tag>UI</tag>
+<status status="FAIL" start="2025-11-07T15:15:07.674775" elapsed="0.000000">Parent suite setup failed:
+[HandlerExecutionFailed('Status code verification failed')]</status>
+</test>
+<test id="s1-t2" name="Create Multiple Dynamic Contacts Via UI And Validate Via API" line="31">
+<tag>API</tag>
+<tag>Dynamic</tag>
+<tag>UI</tag>
+<status status="FAIL" start="2025-11-07T15:15:07.674775" elapsed="0.000000">Parent suite setup failed:
+[HandlerExecutionFailed('Status code verification failed')]</status>
+</test>
+<test id="s1-t3" name="Update Contact Via API And Validate In UI" line="66">
+<tag>API</tag>
+<tag>UI</tag>
+<status status="FAIL" start="2025-11-07T15:15:07.674775" elapsed="0.000000">Parent suite setup failed:
+[HandlerExecutionFailed('Status code verification failed')]</status>
+</test>
+<test id="s1-t4" name="Delete Contact Via UI And Validate In API" line="75">
+<tag>API</tag>
+<tag>UI</tag>
+<status status="FAIL" start="2025-11-07T15:15:07.684952" elapsed="0.000000">Parent suite setup failed:
+[HandlerExecutionFailed('Status code verification failed')]</status>
+</test>
+<test id="s1-t5" name="Compare Contact Count Between UI And API" line="84">
+<status status="FAIL" start="2025-11-07T15:15:07.684952" elapsed="0.001747">Parent suite setup failed:
+[HandlerExecutionFailed('Status code verification failed')]</status>
+</test>
+<test id="s1-t6" name="Add Contact Via UI With Invalid DOB" line="99">
+<tag>Negative</tag>
+<tag>UI</tag>
+<status status="FAIL" start="2025-11-07T15:15:07.686699" elapsed="0.000000">Parent suite setup failed:
+[HandlerExecutionFailed('Status code verification failed')]</status>
+</test>
+<kw name="Teardown API Session" owner="resource" type="TEARDOWN">
+<kw name="Logout From API" owner="resource">
+<kw name="Make HTTP Request" owner="RESTLibrary">
+<msg time="2025-11-07T15:15:07.686699" level="INFO">${requestInfo} = &lt;RESTLibrary.request_info.request_info object at 0x00000200AD9D94C0&gt;</msg>
+<kw name="Generate HTTP Request" owner="RESTLibrary">
+<kw name="Generate Url" owner="RESTLibrary">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:07.686699" level="INFO">https://thinking-tester-contact-list.herokuapp.com/users/logout</msg>
+<arg>${_requestInfo.url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="0.000000"/>
+</kw>
+<arg>${_requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="0.000000"/>
+</kw>
+<kw name="Process Authentication" owner="RESTLibrary">
+<kw name="JWT Token Setter" owner="resource">
+<kw name="Execute RC" owner="RESTLibrary">
+<msg time="2025-11-07T15:15:07.817824" level="INFO">data_manager.RC('''login request''','''body''','''$.token''')
+No matches found for given json path, please review: $.token</msg>
+<msg time="2025-11-07T15:15:07.817824" level="INFO">${auth_token} = &lt;&lt;&lt;rc, login request, body, $.token&gt;&gt;&gt;</msg>
+<var>${auth_token}</var>
+<arg>&lt;&lt;&lt;rc, login request, body, $.token&gt;&gt;&gt;</arg>
+<doc>input : lets you evaluate all the RC macros, including multiple RCs and NOW immediately and run the response channelization, you can store the value in any variable and use it as required
+                            &lt;&lt;&lt;NOW&gt;&gt;&gt;___SomeText__&lt;&lt;&lt;RC, src request id, body, json path&gt;&gt;&gt;
+                            &lt;&lt;&lt;NOW&gt;&gt;&gt;
+                            &lt;&lt;&lt;RC, src request id, body, json path&gt;&gt;&gt;
+                            &lt;&lt;&lt;RC, src request id, header, header name&gt;&gt;&gt;
+                          we can also have an Entire Response Channelization where entire response of the src request will be channelized after merging with the patch json, patch can be a file path or json conrent
+                          using this we can add, delete and update the nodes from src json response. (deletion can be achieved using &lt;&lt;&lt;delete&gt;&gt;&gt; value)
+                            &lt;&lt;&lt;RC, src request id, body, patch json&gt;&gt;&gt;
+Returns:
+    returns the value after running the response channelization, it could be a single node value or entire json, depending on whether it is normal RC or entire</doc>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="0.131125"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${request info.requestHeaders}</arg>
+<arg>Authorization=${auth_token}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2025-11-07T15:15:07.817824" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${request info}</value>
+<status status="PASS" start="2025-11-07T15:15:07.817824" elapsed="0.000000"/>
+</return>
+<arg>&lt;RESTLibrary.request_info.request_info object at 0x00000200AD9D94C0&gt;</arg>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="0.131125"/>
+</kw>
+<arg>${_requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="0.131125"/>
+</kw>
+<kw name="Generate Request Headers" owner="RESTLibrary">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:07.844367" level="INFO">{'Authorization': '&lt;&lt;&lt;rc, login request, body, $.token&gt;&gt;&gt;'}</msg>
+<arg>${_requestInfo.requestHeaders}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:07.844367" elapsed="0.000000"/>
+</kw>
+<msg time="2025-11-07T15:15:07.844367" level="INFO">data_manager.RC('''login request''','''body''','''$.token''')
+No matches found for given json path, please review: $.token</msg>
+<arg>${_requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:07.817824" elapsed="0.026543"/>
+</kw>
+<arg>${requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="0.157668"/>
+</kw>
+<msg time="2025-11-07T15:15:07.844367" level="INFO">${requestInfo} = &lt;RESTLibrary.request_info.request_info object at 0x00000200AD9D94C0&gt;</msg>
+<kw name="Process Http Request" owner="RESTLibrary">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:09.581739" level="INFO">&lt;!DOCTYPE html&gt;
+
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;404&lt;/title&gt;
+    &lt;link rel="icon" href="/img/thinkingTesterIcon.png"&gt;
+    &lt;link rel="stylesheet" href="/css/styles.css"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;div&gt;
+        &lt;header&gt;
+            &lt;h1&gt;Page Not Found&lt;/h1&gt;
+            &lt;button id='logout' class='logout' onclick="location.href='/logout'"&gt;Logout&lt;/button&gt;
+        &lt;/header&gt;
+        
+        
+    &lt;/div&gt;
+        &lt;footer&gt;
+            &lt;p&gt;Created by Kristin Jackvony, Copyright 2021 &lt;/p&gt;
+            &lt;img src = "/img/thinkingTesterLogo.png"&gt;
+        &lt;/footer&gt;
+        
+&lt;/body&gt;
+
+&lt;/html&gt;</msg>
+<arg>${_requestInfo.responseBody}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:09.581739" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:09.581739" level="INFO">{
+    "Content-Length": "564",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Fri, 07 Nov 2025 09:45:07 GMT",
+    "Etag": "W/\"234-hNjllUMlYDDnOdBMQyypOXVcbE4\"",
+    "Nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "Report-To": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tVBZcYaqJZnqpUicMHwVWAeTjYuPK9dO6uFgsV30e%2Bo%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1762508707\"}],\"max_age\":3600}",
+    "Reporting-Endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=tVBZcYaqJZnqpUicMHwVWAeTjYuPK9dO6uFgsV30e%2Bo%3D&amp;sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&amp;ts=1762508707\"",
+    "Server": "Heroku",
+    "Via": "1.1 heroku-router",
+    "X-Powered-By": "Express"
+}</msg>
+<arg>${_requestInfo.responseHeaders}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:09.581739" elapsed="0.007478"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-07T15:15:09.589217" level="INFO">200</msg>
+<arg>${_requestInfo.responseStatusCode}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-07T15:15:09.589217" elapsed="0.000000"/>
+</kw>
+<arg>${requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:07.844367" elapsed="1.744850"/>
+</kw>
+<msg time="2025-11-07T15:15:09.589217" level="INFO">${requestInfo} = &lt;RESTLibrary.request_info.request_info object at 0x00000200AD9D94C0&gt;</msg>
+<kw name="Verify Response Against Baselines" owner="RESTLibrary">
+<kw name="Verify Status Code" owner="RESTLibrary">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>200</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-11-07T15:15:09.589217" elapsed="0.000000"/>
+</kw>
+<arg>&lt;RESTLibrary.request_info.request_info object at 0x00000200AD9D94C0&gt;</arg>
+<status status="PASS" start="2025-11-07T15:15:09.589217" elapsed="0.000000"/>
+</kw>
+<arg>${requestInfo}</arg>
+<status status="PASS" start="2025-11-07T15:15:09.589217" elapsed="0.000000"/>
+</kw>
+<arg>logout request</arg>
+<arg>${BASEURL}/users/logout</arg>
+<arg>authType=JWT Token Setter</arg>
+<arg>expectedStatusCode=200</arg>
+<doc> requestid : an alphanumeric value which helps identify an HTTP request uniquely
+ url : entire URI which needs to be invoked, including query parameters.
+ method : HTTP method/verb to be used for the REST call, default is GET, other supported values are HEAD, POST, PUT, PATCH and DELETE
+ requestHeaders : a dictionary of all the headers which need to be passed with HTTP request, default is empty dictionary which means no headers.
+ requestBody : payload/data to be posted along with the request, it can be either a file-path or content itself
+ timeout : request timeout in seconds
+ authType : Type of authentication to be used, default is NoAuth, means no authentication (default can be changed while importing the library with authType=&lt;myDefaultAuthType\&gt; parameter), other supported value is Basic.
+ You can also choose not to use authType variable and provide auth token on your own while making the request in request headers or url based on your API.
+ username : username to be used for authentication while making the request, you can also declare a global/suite/test variable ${username} beforehand rather than passing it with each request. username passed with request will override the global variable.
+ password : password to be used for authentication while making the request, you can also declare a global/suite/test variable ${password} beforehand rather than passing it with each request. password passed with request will override the global variable.
+# Response Channelization
+sponse Channelization (RC) is special and unique feature of RESTLibrary, which lets you extract and channelize the data from response of one API call to next API call with least efforts and in scalable manner.
+ It can channelize data from response body and response headers both.
+ In case of response body channelization you can either channelize selective data or entire body itself based on your need.
+ While channelizing entire body you also have an option to update it if needed.</doc>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="1.902518"/>
+</kw>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="1.902518"/>
+</kw>
+<status status="PASS" start="2025-11-07T15:15:07.686699" elapsed="1.902518"/>
+</kw>
+<status status="FAIL" start="2025-11-07T15:15:02.581170" elapsed="7.008047">Suite setup failed:
+[HandlerExecutionFailed('Status code verification failed')]</status>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="6" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="4" skip="0">API</stat>
+<stat pass="0" fail="1" skip="0">Dynamic</stat>
+<stat pass="0" fail="1" skip="0">Negative</stat>
+<stat pass="0" fail="5" skip="0">UI</stat>
+</tag>
+<suite>
+<stat name="Test Contact" id="s1" pass="0" fail="6" skip="0">Test Contact</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
